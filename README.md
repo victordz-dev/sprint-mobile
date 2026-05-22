@@ -117,12 +117,22 @@ O repositório é dividido em dois diretórios principais:
    npm install
    ```
 
-3. Inicie o servidor do Expo:
+3. Configure o arquivo `.env`:
+   - Copie o arquivo de exemplo:
+     ```bash
+     cp .env.example .env
+     ```
+   - Abra o arquivo `.env` gerado e insira a URL da API do backend com o IP local da sua máquina (necessário para rodar em dispositivos móveis físicos/emuladores):
+     ```env
+     EXPO_PUBLIC_API_URL=http://192.168.x.x:3000
+     ```
+
+4. Inicie o servidor do Expo:
    ```bash
    npm start
    ```
 
-4. Abra o aplicativo:
+5. Abra o aplicativo:
    - Escaneie o QR Code exibido no terminal utilizando o aplicativo **Expo Go** (no Android) ou a Câmera (no iOS).
    - Para rodar no emulador, pressione `a` para Android ou `i` para iOS.
    - Para rodar na versão web, pressione `w`.
