@@ -12,7 +12,7 @@ export class SearchLog {
   @Column()
   action!: string;
 
-  @Column('jsonb')
+  @Column('simple-json')
   filters!: VehicleSearchParams;
 
   @CreateDateColumn()

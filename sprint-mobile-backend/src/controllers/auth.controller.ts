@@ -4,9 +4,7 @@ import jwt from 'jsonwebtoken';
 import { AppDataSource } from '../config/database';
 import { User } from '../entities/User';
 import { registerSchema, loginSchema } from '../dtos/auth.dto';
-import dotenv from 'dotenv';
 
-dotenv.config();
 
 export const registerUser = async (req: Request, res: Response) => {
   try {
@@ -72,7 +70,8 @@ export const loginUser = async (req: Request, res: Response) => {
     }
 
     
-    const secret = process.env.JWT_SECRET || 'secret_de_fallback';
+    // ATENÇÃO: Chave secreta JWT configurada de forma fixa (hardcoded) para fins acadêmicos.
+    const secret = 'sprint-mobile-academic-secret-key-12345';
     const token = jwt.sign({ id: user.id, email: user.email }, secret, { expiresIn: '1d' });
 
     console.log(`[LOG] Ação: LOGIN | Usuário: ${email} entrou no sistema.`);

@@ -1,6 +1,9 @@
 # Sprint Mobile - Comparador e Buscador de Especificações de Pickups
 
-Este projeto é uma solução completa composta por um aplicativo mobile desenvolvido em **React Native** com **Expo** e uma API backend desenvolvida em **Node.js** com **TypeScript** e **PostgreSQL**. A aplicação permite que os usuários busquem especificações técnicas detalhadas de pickups, façam comparações completas de equipamentos/desempenho e gerenciem históricos e preferências.
+Este projeto é uma solução completa composta por um aplicativo mobile desenvolvido em **React Native** com **Expo** e uma API backend desenvolvida em **Node.js** com **TypeScript** e **SQLite**. A aplicação permite que os usuários busquem especificações técnicas detalhadas de pickups, façam comparações completas de equipamentos/desempenho e gerenciem históricos e preferências.
+
+> [!NOTE]
+> **Simulação de Web Scraping:** Esta API backend simula a nossa futura solução de coleta automatizada de dados (Web Scraper de fichas técnicas de concorrentes), que ainda está em desenvolvimento. Por enquanto, o banco de dados é populado com dados cadastrados com base nas informações oficiais e fictícias de picapes disponibilizadas pela Ford para a validação do desafio.
 
 ---
 
@@ -18,7 +21,7 @@ Este projeto foi desenvolvido sob medida para solucionar o **Desafio 01 - Inteli
   * *Dimensões e Capacidades*
   * *Suspensão e Off-Road*
   * *Tecnologia e Segurança*
-* **Banco de Dados Relacional**: No backend ([vehicles.controller.ts](file:///c:/Users/victo/Desktop/Projetos/sprint-mobile/sprint-mobile-backend/src/controllers/vehicles.controller.ts)), as especificações técnicas são mapeadas e salvas sob o mesmo padrão no PostgreSQL utilizando TypeORM, garantindo consistência relacional na API.
+* **Banco de Dados Relacional**: No backend ([vehicles.controller.ts](file:///c:/Users/victo/Desktop/Projetos/sprint-mobile/sprint-mobile-backend/src/controllers/vehicles.controller.ts)), as especificações técnicas são mapeadas e salvas sob o mesmo padrão no banco SQLite utilizando TypeORM, garantindo consistência relacional na API.
 
 ### 3. Explicitação de Dados Ausentes
 * **Vazio / Não Disponível**: O regulamento do desafio exige que itens ausentes ou inexistentes fiquem explícitos.
@@ -61,7 +64,7 @@ Este projeto foi desenvolvido sob medida para solucionar o **Desafio 01 - Inteli
 
 O repositório é dividido em dois diretórios principais:
 
-1. **`sprint-mobile-backend`**: API RESTful construída com Express, TypeScript e PostgreSQL (TypeORM).
+1. **`sprint-mobile-backend`**: API RESTful construída com Express, TypeScript e SQLite (TypeORM).
 2. **`sprint-mobile-frontend`**: Aplicativo móvel construído em React Native usando a SDK 54 do Expo.
 
 ---
@@ -92,7 +95,7 @@ O repositório é dividido em dois diretórios principais:
 ### Backend
 - **Linguagem/Runtime**: Node.js & TypeScript
 - **Framework**: Express
-- **Banco de Dados**: PostgreSQL com persistência via TypeORM
+- **Banco de Dados**: SQLite com persistência via TypeORM
 - **Validação de Schemas**: Zod
 - **Testes**: Jest e ts-jest
 
@@ -107,12 +110,14 @@ O repositório é dividido em dois diretórios principais:
 
 ---
 
-## 📦 Instalação e Execução
+## 📦 Instalação e Execução (Fácil Execução Acadêmica)
+
+> [!IMPORTANT]
+> **Nota de Avaliação Acadêmica:** Para fins de simplificação e para garantir o funcionamento imediato ("out-of-the-box"), o projeto foi adaptado para utilizar um banco de dados **SQLite local** (gerado em arquivo `database.sqlite` na raiz do backend) e configurações fixas (porta 3000, JWT Secret e endpoints apontando para `localhost`). **Nenhuma configuração de arquivo `.env` ou instalação de PostgreSQL é necessária.**
 
 ### Pré-requisitos
 - Node.js (v18 ou superior)
-- PostgreSQL (ou container Docker rodando um banco Postgres)
-- Expo Go instalado no smartphone (para rodar via QR Code) ou Emulador Android/iOS configurado no computador
+- Emulador Android/iOS configurado no computador ou versão Web (pressionando `w` no terminal do Expo)
 
 ---
 
@@ -128,23 +133,11 @@ O repositório é dividido em dois diretórios principais:
    npm install
    ```
 
-3. Configure o arquivo `.env`:
-   - Copie o arquivo de exemplo:
-     ```bash
-     cp .env.example .env
-     ```
-   - Abra o arquivo `.env` gerado e preencha as variáveis de ambiente com os dados do seu banco de dados PostgreSQL. Exemplo:
-     ```env
-     PORT=3000
-     DB_URL=postgres://seu_usuario:sua_senha@localhost:5432/nome_do_banco
-     JWT_SECRET=sua_chave_secreta_jwt
-     ```
-
-4. Inicie o servidor do backend em modo de desenvolvimento:
+3. Inicie o servidor do backend em modo de desenvolvimento (ou com `npm start`):
    ```bash
    npm run dev
    ```
-   *Nota: O backend está configurado para realizar o seed automático dos veículos (`seedVehicles()`) no banco de dados assim que a conexão for estabelecida com sucesso pela primeira vez.*
+   *Nota: O backend criará o arquivo `database.sqlite` e realizará o seed automático dos veículos padrão (incluindo a Ford Ranger Raptor e suas concorrentes) na primeira inicialização.*
 
 ---
 
@@ -160,17 +153,7 @@ O repositório é dividido em dois diretórios principais:
    npm install
    ```
 
-3. Configure o arquivo `.env`:
-   - Copie o arquivo de exemplo:
-     ```bash
-     cp .env.example .env
-     ```
-   - Abra o arquivo `.env` gerado e insira a URL da API do backend com o IP local da sua máquina (necessário para rodar em dispositivos móveis físicos/emuladores):
-     ```env
-     EXPO_PUBLIC_API_URL=http://192.168.x.x:3000
-     ```
-
-4. Inicie o servidor do Expo:
+3. Inicie o servidor do Expo:
    ```bash
    npm start
    ```

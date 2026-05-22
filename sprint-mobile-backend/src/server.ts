@@ -18,7 +18,8 @@ app.get('/', (req: Request, res: Response) => {
   res.send({ message: 'API Sprint Mobile Backend is running!' });
 });
 
-const PORT = process.env.PORT || 3000;
+// ATENÇÃO: Porta 3000 configurada de forma fixa (hardcoded) para fins acadêmicos.
+const PORT = 3000;
 
 AppDataSource.initialize()
   .then(async () => {

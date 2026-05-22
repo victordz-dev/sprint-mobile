@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-const SECRET_KEY = process.env.JWT_SECRET || 'fallback_secret_key';
+// ATENÇÃO: Chave secreta JWT configurada de forma fixa (hardcoded) para fins acadêmicos.
+const SECRET_KEY = 'sprint-mobile-academic-secret-key-12345';
 
 export interface UserPayload {
   id: string;

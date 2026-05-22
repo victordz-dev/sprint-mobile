@@ -15,6 +15,6 @@ export class Vehicle {
   @Column({ nullable: true })
   version?: string;
 
-  @Column('jsonb')
+  @Column('simple-json')
   specifications!: SpecificationCategory[];
 }
